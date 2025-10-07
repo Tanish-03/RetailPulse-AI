@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: rp-minio
+    ports:
+      - "9000:9000"   # S3 endpoint
+      - "9001:9001"   # Console UI
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-retailpulse}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-retailpulse123}
+    command: server /data --console-address ":9001"
+    volumes:
+      - ./minio/data:/data
